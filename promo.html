@@ -231,6 +231,45 @@ img{max-width:100%;display:block}
   .brand img{width:30px;height:35px}
   .lang button{padding:.4rem .25rem}
 }
+
+/* ---------- tombol piringan hitam: musik Natal 30 detik ---------- */
+.vinyl{
+  position:fixed;left:1.1rem;bottom:1.1rem;z-index:50;
+  width:56px;height:56px;padding:0;border:0;border-radius:50%;
+  background:none;cursor:pointer;
+  box-shadow:0 6px 24px rgba(76,21,36,.32);
+  transition:transform .2s ease;
+}
+.vinyl[hidden]{display:none}
+.vinyl:hover{transform:scale(1.06)}
+.vinyl:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+.vinyl-disc{
+  position:absolute;inset:0;border-radius:50%;
+  background:repeating-radial-gradient(circle at 50% 50%,#151012 0 1.4px,#261c1f 1.4px 2.8px);
+  animation:vinyl-spin 1.8s linear infinite;animation-play-state:paused; /* 33⅓ rpm */
+}
+.vinyl.is-playing .vinyl-disc{animation-play-state:running}
+.vinyl-label{
+  position:absolute;inset:31%;border-radius:50%;
+  background:radial-gradient(circle,#151012 0 10%,var(--wine) 11% 72%,var(--blush) 73% 78%,var(--wine) 79%);
+}
+.vinyl-label::after{ /* titik di label supaya putaran terlihat */
+  content:"";position:absolute;left:50%;top:12%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:var(--blush);
+}
+.vinyl::after{ /* kilau piringan, diam saat piringan berputar */
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.2) 12%,transparent 18% 58%,rgba(255,255,255,.13) 62%,transparent 68%);
+}
+.vinyl-icon{
+  position:absolute;right:-3px;bottom:-3px;z-index:1;
+  display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:var(--paper);color:var(--wine);box-shadow:0 2px 6px rgba(42,21,24,.3);
+}
+.vinyl-icon svg{width:10px;height:10px;fill:currentColor}
+.vinyl .i-pause,.vinyl.is-playing .i-play{display:none}
+.vinyl.is-playing .i-pause{display:block}
+@keyframes vinyl-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vinyl-disc{animation:none}}
 </style>
 </head>
 <body>
@@ -404,6 +443,13 @@ img{max-width:100%;display:block}
 </footer>
 
 <a class="wa" href="https://wa.me/6281111812067" data-wa target="_blank" rel="noopener">Chat WhatsApp</a>
+<button class="vinyl" type="button" aria-pressed="false" aria-label="Putar musik Natal" title="Putar musik Natal" hidden>
+  <span class="vinyl-disc" aria-hidden="true"><span class="vinyl-label"></span></span>
+  <span class="vinyl-icon" aria-hidden="true">
+    <svg class="i-play" viewBox="0 0 10 10"><path d="M2.5 1.2v7.6L8.8 5z"/></svg>
+    <svg class="i-pause" viewBox="0 0 10 10"><path d="M2 1.5h2.2v7H2zM5.8 1.5H8v7H5.8z"/></svg>
+  </span>
+</button>
 
 <script>
 var WA_NUMBER = '6281111812067';
@@ -596,6 +642,92 @@ function setLang(lang){
     if(document.hidden) return;
     for(var j=0;j<boxes.length;j++) if(boxes[j].offsetParent !== null) spawn(boxes[j]);
   }, 380);
+})();
+
+/* =========================================================
+   PIRINGAN HITAM: Jingle Bells 30 detik + kresek vinyl
+   (kresek dibuat dengan Web Audio, bukan dari file)
+   ========================================================= */
+(function(){
+  var btn = document.querySelector('.vinyl');
+  if(!btn) return;
+  var SRC = 'aset/audio/jingle-bells.mp3';
+  var CLIP = 30, FADE_IN = 1.5, FADE_OUT = 3, VOL = .8;
+  var LABEL = {
+    id:{play:'Putar musik Natal', pause:'Jeda musik Natal'},
+    en:{play:'Play Christmas music', pause:'Pause Christmas music'}
+  };
+
+  var audio = new Audio();
+  audio.preload = 'metadata';
+  audio.addEventListener('loadedmetadata', function(){ btn.hidden = false; }); // tombol muncul hanya jika file ada
+  audio.src = SRC;
+
+  var ctx = null, crackleGain = null, raf = 0, playing = false;
+
+  function makeCrackle(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    ctx = new AC();
+    var len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    var lp = 0;
+    for(var i=0;i<len;i++){
+      lp = lp*.92 + (Math.random()*2-1)*.08;          // desis halus
+      d[i] = lp * .35;
+      if(Math.random() < .00018){                      // letupan debu
+        var amp = (Math.random()*.5 + .2) * (Math.random()<.5?-1:1);
+        for(var k=0;k<40 && i+k<len;k++) d[i+k] += amp * Math.exp(-k/6) * (Math.random()*.6+.4);
+      }
+    }
+    var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 300;
+    crackleGain = ctx.createGain(); crackleGain.gain.value = 0;
+    src.connect(hp); hp.connect(crackleGain); crackleGain.connect(ctx.destination);
+    src.start();
+  }
+
+  function env(t){ return Math.max(0, Math.min(1, t/FADE_IN, (CLIP - t)/FADE_OUT)); }
+  function setCrackle(v){ if(crackleGain) crackleGain.gain.setTargetAtTime(v, ctx.currentTime, .08); }
+
+  function tick(){
+    var t = audio.currentTime, v = env(t);
+    try{ audio.volume = v * VOL; }catch(e){}           // iOS mengabaikan volume: fade hanya di desktop/Android
+    setCrackle(.55 * Math.max(v, .35));
+    if(t >= CLIP){ stop(true); return; }
+    raf = requestAnimationFrame(tick);
+  }
+
+  function ui(){
+    var L = LABEL[document.documentElement.lang === 'en' ? 'en' : 'id'];
+    var txt = playing ? L.pause : L.play;
+    btn.classList.toggle('is-playing', playing);
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.setAttribute('aria-label', txt); btn.title = txt;
+  }
+
+  function play(){
+    if(!ctx) makeCrackle();
+    if(ctx && ctx.state === 'suspended') ctx.resume();
+    if(audio.ended || audio.currentTime >= CLIP) audio.currentTime = 0;
+    try{ audio.volume = env(audio.currentTime) * VOL; }catch(e){}
+    var p = audio.play();
+    playing = true; ui();
+    if(p && p.catch) p.catch(function(){ stop(false); });
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  }
+
+  function stop(reset){
+    audio.pause();
+    if(reset) audio.currentTime = 0;
+    setCrackle(0);
+    cancelAnimationFrame(raf);
+    playing = false; ui();
+  }
+
+  btn.addEventListener('click', function(){ playing ? stop(false) : play(); });
+  audio.addEventListener('ended', function(){ stop(true); });
+  new MutationObserver(ui).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  ui();
 })();
 </script>
 </body>
