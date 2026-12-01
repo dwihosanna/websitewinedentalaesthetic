@@ -436,8 +436,8 @@ html[lang="id"] [data-only="en"]{display:none}
 .modal-gallery{display:grid;gap:clamp(1.8rem,3.5vw,2.6rem);margin-top:1.9rem}
 .modal-gallery figure{margin:0}
 .modal-gallery .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.modal-gallery .ph{position:relative;margin:0;background:var(--blush);aspect-ratio:856/444;overflow:hidden}
-.modal-gallery .ph img{width:100%;height:100%;object-fit:cover}
+.modal-gallery .ph{position:relative;margin:0;background:var(--blush);overflow:hidden}
+.modal-gallery .ph img{display:block;width:100%;height:auto}
 .modal-gallery .tag{
   position:absolute;left:.6rem;top:.6rem;
   background:rgba(241,237,230,.92);color:var(--ink);
@@ -529,6 +529,10 @@ body.modal-open{overflow:hidden}
   .head-inner .btn{padding:.6rem .8rem;font-size:var(--t-xs)}
   .hero{padding-top:calc(var(--head-h) + 3.5rem)}
   .modal-gallery .pair{grid-template-columns:1fr}
+  .modal-gallery{gap:2.2rem;margin-top:1.4rem}
+  .modal-gallery figure + figure{padding-top:2.2rem;border-top:var(--rule)}
+  .modal{padding:.5rem}
+  .modal-panel{padding:1.4rem 1rem}
   body{padding-bottom:4.5rem}
 }
 @media (max-width:600px){
@@ -1259,10 +1263,9 @@ var DATA = {
    "en": "Regular Braces"
   },
   "lead": {
-   "id": "Foto “sebelum” diambil di awal perawatan (sebagian saat behel baru terpasang), foto “sesudah” setelah beberapa waktu perawatan. Geser untuk melihat kasus lainnya.",
-   "en": "“Before” photos are taken at the start of treatment (some just after the braces were fitted), “after” photos once treatment has progressed. Swipe to see more cases."
+   "id": "Foto “sebelum” diambil di awal perawatan (sebagian saat behel baru terpasang), foto “sesudah” setelah beberapa waktu perawatan.",
+   "en": "“Before” photos are taken at the start of treatment (some just after the braces were fitted), “after” photos once treatment has progressed."
   },
-  "slide": true,
   "cases": [
    {
     "f": "behel-reguler-1",
@@ -1323,10 +1326,9 @@ var DATA = {
    "en": "Premium Braces"
   },
   "lead": {
-   "id": "Foto “sebelum” diambil di awal perawatan (sebagian saat behel baru terpasang), foto “sesudah” setelah beberapa waktu perawatan. Geser untuk melihat kasus lainnya.",
-   "en": "“Before” photos are taken at the start of treatment (some just after the braces were fitted), “after” photos once treatment has progressed. Swipe to see more cases."
+   "id": "Foto “sebelum” diambil di awal perawatan (sebagian saat behel baru terpasang), foto “sesudah” setelah beberapa waktu perawatan.",
+   "en": "“Before” photos are taken at the start of treatment (some just after the braces were fitted), “after” photos once treatment has progressed."
   },
-  "slide": true,
   "cases": [
    {
     "f": "behel-premium-1",
@@ -1421,10 +1423,9 @@ var DATA = {
    "en": "Premium Mini Braces"
   },
   "lead": {
-   "id": "Foto “sebelum” diambil di awal perawatan (sebagian saat behel baru terpasang), foto “sesudah” setelah beberapa waktu perawatan. Geser untuk melihat kasus lainnya.",
-   "en": "“Before” photos are taken at the start of treatment (some just after the braces were fitted), “after” photos once treatment has progressed. Swipe to see more cases."
+   "id": "Foto “sebelum” diambil di awal perawatan (sebagian saat behel baru terpasang), foto “sesudah” setelah beberapa waktu perawatan.",
+   "en": "“Before” photos are taken at the start of treatment (some just after the braces were fitted), “after” photos once treatment has progressed."
   },
-  "slide": true,
   "cases": [
    {
     "f": "behel-premium-mini-1",
@@ -1502,10 +1503,9 @@ var DATA = {
    "en": "Self-Ligating Braces"
   },
   "lead": {
-   "id": "Foto “sebelum” diambil di awal perawatan (sebagian saat behel baru terpasang), foto “sesudah” setelah beberapa waktu perawatan. Geser untuk melihat kasus lainnya.",
-   "en": "“Before” photos are taken at the start of treatment (some just after the braces were fitted), “after” photos once treatment has progressed. Swipe to see more cases."
+   "id": "Foto “sebelum” diambil di awal perawatan (sebagian saat behel baru terpasang), foto “sesudah” setelah beberapa waktu perawatan.",
+   "en": "“Before” photos are taken at the start of treatment (some just after the braces were fitted), “after” photos once treatment has progressed."
   },
-  "slide": true,
   "cases": [
    {
     "f": "behel-self-ligating-1",
@@ -1566,10 +1566,9 @@ var DATA = {
    "en": "Ceramic Braces"
   },
   "lead": {
-   "id": "Foto “sebelum” diambil di awal perawatan (sebagian saat behel baru terpasang), foto “sesudah” setelah beberapa waktu perawatan. Geser untuk melihat kasus lainnya.",
-   "en": "“Before” photos are taken at the start of treatment (some just after the braces were fitted), “after” photos once treatment has progressed. Swipe to see more cases."
+   "id": "Foto “sebelum” diambil di awal perawatan (sebagian saat behel baru terpasang), foto “sesudah” setelah beberapa waktu perawatan.",
+   "en": "“Before” photos are taken at the start of treatment (some just after the braces were fitted), “after” photos once treatment has progressed."
   },
-  "slide": true,
   "cases": [
    {
     "f": "behel-ceramic-1",
@@ -1633,7 +1632,6 @@ var DATA = {
    "id": "Foto “sebelum” diambil di awal perawatan saat behel baru terpasang, foto “sesudah” setelah beberapa waktu perawatan.",
    "en": "The “before” photo is taken at the start of treatment just after fitting, the “after” photo once treatment has progressed."
   },
-  "slide": true,
   "cases": [
    {
     "f": "behel-damon-1",
