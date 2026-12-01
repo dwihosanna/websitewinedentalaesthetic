@@ -111,7 +111,12 @@ img{max-width:100%;display:block}
   80%{opacity:var(--op,.9)}
   100%{opacity:0;transform:translate(var(--dx,0px),var(--fall,110px)) rotate(var(--rot,180deg))}
 }
-@media (prefers-reduced-motion:reduce){.santa-hat{animation:none;transform:rotate(-6deg)}.promo-snow{display:none}}
+/* tulisan Promo: putih salju berkilau */
+.nav .nav-promo > [data-i18n]{color:#fff;font-weight:500;text-shadow:0 0 6px rgba(255,255,255,.8),0 0 16px rgba(255,255,255,.4);animation:snow-glow 3.2s ease-in-out infinite}
+.is-scrolled .nav .nav-promo > [data-i18n]{color:var(--wine);text-shadow:0 0 8px rgba(233,207,207,.95),0 0 2px #fff}
+@keyframes snow-glow{0%,100%{text-shadow:0 0 6px rgba(255,255,255,.8),0 0 16px rgba(255,255,255,.4)}50%{text-shadow:0 0 9px rgba(255,255,255,.95),0 0 22px rgba(255,255,255,.55)}}
+.is-scrolled .nav .nav-promo > [data-i18n]{animation:none}
+@media (prefers-reduced-motion:reduce){.santa-hat{animation:none;transform:rotate(-6deg)}.promo-snow{display:none}.nav .nav-promo > [data-i18n]{animation:none}}
 .lang{display:flex;align-items:center;gap:.1rem;font-size:var(--t-xs);letter-spacing:.08em}
 .lang button{font:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer;padding:.4rem .35rem;color:inherit;opacity:.62}
 .lang button:hover{opacity:1}
