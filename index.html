@@ -106,8 +106,9 @@ img{max-width:100%;display:block}
 .is-scrolled .nav a{color:var(--ink-soft)}
 .is-scrolled .nav a:hover{color:var(--wine)}
 /* menu Promo: topi santa + salju turun, tetap tampil di layar kecil */
-.nav .nav-promo{position:relative;display:inline-flex;align-items:center;gap:.45rem}
-.santa-hat{width:19px;height:19px;flex:0 0 auto;overflow:visible;transform-origin:30% 85%;animation:hat-sway 3.2s ease-in-out infinite}
+.nav .nav-promo{position:relative;display:inline-flex;align-items:center}
+/* topi bertengger di atas tulisan Promo */
+.santa-hat{position:absolute;left:50%;bottom:calc(100% - 5px);width:20px;height:20px;margin-left:-10px;overflow:visible;pointer-events:none;transform-origin:30% 85%;animation:hat-sway 3.2s ease-in-out infinite}
 .santa-hat .fur{fill:#FBF8F6}
 .is-scrolled .santa-hat .fur{stroke:rgba(107,30,46,.28);stroke-width:.6}
 @keyframes hat-sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(4deg)}}
@@ -2293,8 +2294,8 @@ function setLang(lang){
     else f.innerHTML = FLAKE;
     f.style.width = f.style.height = s + 'px';
     f.style.left = rand(0,100) + '%';
-    f.style.setProperty('--dur', rand(2.4,4.2).toFixed(2) + 's');
-    f.style.setProperty('--fall', rand(70,140).toFixed(0) + 'px');
+    f.style.setProperty('--dur', rand(4.2,6.4).toFixed(2) + 's');
+    f.style.setProperty('--fall', rand(183,253).toFixed(0) + 'px');
     f.style.setProperty('--dx', rand(-18,18).toFixed(0) + 'px');
     f.style.setProperty('--rot', rand(-220,220).toFixed(0) + 'deg');
     f.style.setProperty('--op', rand(.55,.95).toFixed(2));
