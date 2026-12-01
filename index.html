@@ -2407,7 +2407,7 @@ function setLang(lang){
   function tick(){
     var t = audio.currentTime, v = env(t);
     try{ audio.volume = v * VOL; }catch(e){}           // iOS mengabaikan volume: fade hanya di desktop/Android
-    setCrackle(.55 * Math.max(v, .35));
+    setCrackle(.32 * Math.max(v, .35));
     if(t >= CLIP){ stop(true); return; }
     raf = requestAnimationFrame(tick);
   }
@@ -2429,6 +2429,7 @@ function setLang(lang){
     playing = true; ui();
     if(p && p.catch) p.catch(function(){ stop(false); });
     cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+    return p;
   }
 
   function stop(reset){
@@ -2439,7 +2440,26 @@ function setLang(lang){
     playing = false; ui();
   }
 
-  btn.addEventListener('click', function(){ playing ? stop(false) : play(); });
+  /* auto putar: sekali per sesi. Browser biasanya menolak suara sebelum
+     pengunjung berinteraksi, jadi jika ditolak musik mulai pada klik,
+     sentuhan atau tombol keyboard pertama di halaman. */
+  var KEY = 'wine-xmas-music', EVTS = ['pointerdown','keydown','touchend'];
+  function getMark(){ try{ return sessionStorage.getItem(KEY); }catch(e){ return null; } }
+  function setMark(v){ try{ sessionStorage.setItem(KEY, v); }catch(e){} }
+  function onGesture(e){ if(btn.contains(e.target)) return; disarm(); if(!playing) play(); }
+  function arm(){ EVTS.forEach(function(t){ document.addEventListener(t, onGesture, true); }); }
+  function disarm(){ EVTS.forEach(function(t){ document.removeEventListener(t, onGesture, true); }); }
+  audio.addEventListener('playing', function(){ if(getMark() !== 'off') setMark('played'); });
+  audio.addEventListener('error', disarm);
+
+  btn.addEventListener('click', function(){
+    disarm();
+    if(playing){ stop(false); setMark('off'); } else play();
+  });
+  if(!getMark()){
+    var first = play();
+    if(first && first.catch) first.catch(arm); else if(!first) arm();
+  }
   audio.addEventListener('ended', function(){ stop(true); });
   new MutationObserver(ui).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   ui();
