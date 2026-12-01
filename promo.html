@@ -651,15 +651,15 @@ function setLang(lang){
 (function(){
   var btn = document.querySelector('.vinyl');
   if(!btn) return;
-  var SRC = 'aset/audio/jingle-bells.mp3';
-  var CLIP = 30, FADE_IN = 1.5, FADE_OUT = 3, VOL = .8;
+  var SRC = 'aset/audio/jingle-bells.m4a';   // 31 detik, hening di awal sudah dipotong
+  var CLIP = 30, FADE_IN = .25, FADE_OUT = 3, VOL = .8;
   var LABEL = {
     id:{play:'Putar musik Natal', pause:'Jeda musik Natal'},
     en:{play:'Play Christmas music', pause:'Pause Christmas music'}
   };
 
   var audio = new Audio();
-  audio.preload = 'metadata';
+  audio.preload = 'auto';                       // unduh sejak awal supaya langsung bunyi
   audio.addEventListener('loadedmetadata', function(){ btn.hidden = false; }); // tombol muncul hanya jika file ada
   audio.src = SRC;
 
